@@ -61,3 +61,10 @@ status reports, web standard, Windows/PlatformIO build) are in the user's global
    pages, knob and touch, eye in screensaver and standby, web page (every tab, login, OTA),
    Home Assistant entities both ways, sensors, LEDs.
 3. Settings survive a firmware update (older settings files load with defaults for new fields).
+
+## Serial port: only COM13 (moved from shared memory 2026-12-20)
+
+- Use only COM13 for this project (backup, upload, monitor). If COM13 is missing, STOP and ask the user. Never pick another COM port, even one with the same USB ID (VID 303A:1001 is every native-USB ESP32-S3).
+- Why: 2026-10-12 the knob was unplugged; Claude assumed COM15 was the knob and started a read_flash backup before an upload. COM15 was another project's board; the user stopped it before anything was written. A board answering on WiFi proves nothing about which board is on the USB port.
+- Before any esptool / pio upload / serial open, confirm the port is COM13. Any other port, or COM13 absent: ask the user ("the knob isn't on COM13; is it plugged in?").
+- The general rule applies to every project with its own fixed port.
