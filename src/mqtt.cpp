@@ -9,7 +9,7 @@
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
 
-// Topics: <topicPrefix>/<chipId>/...  e.g. wifi_fan_knob/24C55D/speed/set
+// Topics: <topicPrefix>/<chipId>/...  e.g. wifi_fan_knob/A1B2C3/speed/set
 // Availability via Last Will: <base>/status = online | offline (retained)
 // All client calls happen in mqtt_task; callbacks only use thread-safe setters.
 

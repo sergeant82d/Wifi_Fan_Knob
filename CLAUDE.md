@@ -7,7 +7,7 @@ The house rules are the global file. Before firmware or display work read claude
 
 ## Board
 
-- Elecrow CrowPanel 1.28" rotary display (ESP32-S3, 16 MB flash, 8 MB PSRAM, GC9A01 240x240, CST816D touch, knob, 5 WS2812 LEDs), native USB. Web page: `http://192.168.10.102:8080` (port 80 redirects).
+- Elecrow CrowPanel 1.28" rotary display (ESP32-S3, 16 MB flash, 8 MB PSRAM, GC9A01 240x240, CST816D touch, knob, 5 WS2812 LEDs), native USB. Web page: `http://<board address>:8080` (port 80 redirects).
 - On MAIN the board is COM13, and only COM13 (backup, upload, monitor): confirm the port before any esptool, upload or serial open, and never use another port, even one with the same USB ID (VID 303A:1001 is every native-USB ESP32-S3). COM13 missing: stop and ask the user. (2026-10-12: another project's board on COM15 was nearly flashed in its place; a board answering on WiFi proves nothing about which board is on the USB port.)
 - Main I2C (GPIO 38/39): SHT41 0x44, EMC2101 0x4C, APDS-9999 0x52, SGP41 0x59, AMG8833 0x69, all on always-on 3.3 V. GPIO 4 switches only the 12 V rail (the fan): on while awake, off in standby. The boot log lists the bus (`[I2C] Found:`).
 - Fan: Noctua NF-P12 through the EMC2101 (12 kHz PWM, 30 steps); its TACH needs the 10 kOhm pull-up to 3.3 V.

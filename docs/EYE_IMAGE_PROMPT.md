@@ -23,7 +23,7 @@ The user names the sheet and the picture, for example "1.5_inch sheet, bottom le
   `~/.platformio/penv/Scripts/pio.exe`. Build and flash over USB with
   `pio.exe run -t upload`; the board is usually COM13. If the port is busy, ask the user
   to close any serial monitor rather than hunting for the process.
-- **Board web page:** `http://192.168.10.102:8080` (static IP). `/api/status` answers
+- **Board web page:** `http://<board address>:8080` (static IP; ask the user). `/api/status` answers
   without a login. Actions like the Screensaver button need the user's login, so ask
   the user to press them.
 - **Where the eye is drawn:** `eye_frame()` in `src/dragon_eye.cpp`. It runs while the

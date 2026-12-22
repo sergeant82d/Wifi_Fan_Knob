@@ -136,7 +136,7 @@ bool loadConfig() {
 
   // MQTT
   config.mqtt.enabled = doc["network"]["mqtt"]["enabled"] | true;
-  strlcpy(config.mqtt.broker, doc["network"]["mqtt"]["broker"] | "192.168.10.50", sizeof(config.mqtt.broker));
+  strlcpy(config.mqtt.broker, doc["network"]["mqtt"]["broker"] | "", sizeof(config.mqtt.broker));
   config.mqtt.port = doc["network"]["mqtt"]["port"] | 1883;
   strlcpy(config.mqtt.username, doc["network"]["mqtt"]["username"] | "", sizeof(config.mqtt.username));
   strlcpy(config.mqtt.password, doc["network"]["mqtt"]["password"] | "", sizeof(config.mqtt.password));
@@ -350,7 +350,7 @@ void setDefaultConfig() {
 
   // MQTT
   config.mqtt.enabled = true;
-  strlcpy(config.mqtt.broker, "192.168.10.50", sizeof(config.mqtt.broker));
+  config.mqtt.broker[0] = '\0';  // set on the web page; empty = MQTT stays off
   config.mqtt.port = 1883;
   config.mqtt.username[0] = '\0';
   config.mqtt.password[0] = '\0';

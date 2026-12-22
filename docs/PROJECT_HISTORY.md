@@ -10,7 +10,7 @@ until 2026-10-07; older notes, commits and status reports use that name.)
 
 ## Current status (2026-10-12)
 
-- **Board:** Elecrow CrowPanel 1.28" rotary display (ESP32-S3), COM13, `http://192.168.10.102:8080`
+- **Board:** Elecrow CrowPanel 1.28" rotary display (ESP32-S3), COM13, `http://<board address>:8080`
   (static IP). Platform pinned to pioarduino 51.03.04 = Arduino core 3.0.4. Flash 86.8 % of the
   6.25 MB app slot (room for about 4 more photo eyes).
 - **Working and checked on the board:** fan control through the EMC2101 with fan profiles and
@@ -500,10 +500,10 @@ See `platformio.ini`. Libraries:
   the switch OFF (pull-down if active-HIGH, pull-up if active-LOW). The EMC2101 is probed
   50 ms after the rail comes on, at boot and on every wake, and marked absent in standby (the
   firmware's choice; it stays powered).
-- MQTT / Home Assistant (verified with HA + Mosquitto add-on at 192.168.10.85, login required):
+- MQTT / Home Assistant (verified with HA + Mosquitto add-on at 192.168.1.85, login required):
   `mqtt.cpp` runs PubSubClient in its own task (core 0) so blocking connects never stall loop();
   retries every 15 s; reconnects after Config save. Topics `<topicPrefix>/<chipId>/...`
-  (`wifi_fan_knob/24C55D/`): `speed`, `speed/set`, `standby`, `standby/set`, `brightness`,
+  (`wifi_fan_knob/A1B2C3/`): `speed`, `speed/set`, `standby`, `standby/set`, `brightness`,
   `brightness/set`, `screensaver`, `screensaver/set`, `running`, `rssi`, `uptime`, `ip`, `status` (LWT
   online/offline, retained). Discovery (retained, `homeassistant/<comp>/
   wifi_fan_knob_<chipId>/<obj>/config`): number Fan Speed, switch Standby, number LCD
@@ -851,7 +851,7 @@ Not issues now; kept so they can be looked at again later (user, 2026-09-27).
 ## Quick Reference
 
 - Webserver: `http://192.168.4.1:8080` in AP mode (viewing needs no login; changes need the web login)
-- MQTT broker default: `192.168.10.50:1883` (configurable)
+- MQTT broker default: none (set it on the web page), port 1883
 - WiFi AP: `WiFi-Fan-Knob-XXXXXX` / `12345678`
 - Serial: 115200 baud
 - Config: `/config.json` on SPIFFS, auto-created on boot if missing
